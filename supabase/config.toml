@@ -1,0 +1,4 @@
+project_id = "worldscript"
+
+[functions.marsellex-account]
+verify_jwt = false

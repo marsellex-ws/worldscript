@@ -24,14 +24,9 @@ button { font: inherit }
 header { border-bottom: 1px solid #30322c }
 nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px }
 .brand { display: inline-flex; gap: 12px; align-items: center; font-weight: 900; letter-spacing: .12em; text-decoration: none }
-.mark { display: grid; place-items: center; width: 35px; aspect-ratio: 1; background: var(--lime); color: #141711; font-weight: 950; letter-spacing: -.08em; transform: skew(-8deg) }
-.nav-link { color: var(--muted); text-decoration: none; font-size: .86rem }
-.nav-link:hover { color: var(--lime) }
 .hero { position: relative; isolation: isolate; overflow: hidden; min-height: 415px; display: grid; align-content: center; border-bottom: 1px solid #30322c; padding: 66px 0 }
-.kicker { color: var(--lime); font-size: .75rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase }
 h1 { margin: 10px 0 14px; font-size: clamp(2.6rem, 11vw, 8.3rem); font-weight: 950; letter-spacing: -.092em; line-height: .96 }
 .hero p { color: var(--muted); margin: 0; max-width: 39ch; line-height: 1.65 }
-.hero .kicker { color: var(--lime) }
 .projects { padding: 52px 0 66px }
 h2 { margin: 0 0 22px; font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -.05em }
 .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px }
@@ -55,7 +50,7 @@ h2 { margin: 0 0 22px; font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -
 .card strong { font-size: clamp(1.15rem, 2.4vw, 2rem); line-height: 1.07; letter-spacing: -.037em; overflow-wrap: anywhere }
 .card small { margin-top: 7px; color: var(--accent); font-size: .92rem }
 footer { border-top: 1px solid #30322c; color: var(--muted); font-size: .8rem }
-footer .shell { display: flex; justify-content: space-between; gap: 15px; padding-block: 22px }
+
 dialog { width: min(500px, calc(100% - 32px)); padding: 28px; border: 1px solid #535647; border-radius: 12px; background: #1c1e19; color: var(--ink) }
 dialog::backdrop { background: #000a }
 dialog form { display: flex; justify-content: flex-end; margin-bottom: 14px }
@@ -82,28 +77,52 @@ body {
     url("white-lights.webp") center top / max(100%, 990px) auto no-repeat, var(--bg);
 }
 header { background: #101113b8; border-color: #ffffff25 }
-.header-layout { display: grid; justify-items: start; gap: 12px; padding-block: 15px }
-.brand { gap: 12px; letter-spacing: .12em; font-size: clamp(.88rem, 3.2vw, 1.18rem) }
+
+.header-layout { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-block: 15px }
+.brand { gap: 12px; letter-spacing: .12em; font-size: clamp(.85rem, 3.2vw, 1.18rem) }
 .brand img { width: clamp(44px, 8vw, 70px); height: auto; object-fit: contain; flex: none }
 .dock {
-  width: fit-content; max-width: 100%; min-height: 0; gap: 6px; flex-wrap: wrap;
-  padding: 5px; background: #131519e8; border: 1px solid #ffffff26; border-radius: 100px;
+  margin-left: auto; min-height: 0; gap: 6px; justify-content: flex-end; flex-wrap: wrap;
+  padding: 5px; background: #131519e8; border: 1px solid #ffffff26; border-radius: 22px;
 }
-.dock .nav-link, .dock-action { padding: .6rem .9rem; border-radius: 100px; font-size: .86rem }
-.dock-action, #register .register-submit {
-  background: #f0f2f6; color: #141518; border: 1px solid transparent; font-weight: 750; cursor: pointer;
+.dock-action, .primary-action {
+  padding: .6rem .9rem; border-radius: 100px; font-size: .86rem; cursor: pointer;
+  background: #f0f2f6; color: #141518; border: 1px solid transparent; font-weight: 750;
 }
-.dock-action:hover, #register .register-submit:hover { background: #dce1ea }
-.hero { border-color: #ffffff25 }
-.hero p { text-shadow: 0 1px 9px #08080a }
-#register { border-color: #545a62; background: #191b20 }
-#register-note { font-size: .88rem }
-#register-form { display: grid; justify-content: stretch; gap: 9px; margin: 18px 0 0 }
-#register-form input { width: 100%; border: 1px solid #686d77; border-radius: 7px; padding: 10px 12px; background: #111318; color: inherit; font: inherit }
-#register-form small { color: var(--muted) }
-#register .register-submit { margin-top: 8px; padding: 10px 14px }
-#register-status { margin: 0; font-size: .88rem }
-#register-status:empty { display: none }
+.dock-action.subtle { background: transparent; color: var(--ink) }
+.dock-action:hover, .primary-action:hover { background: #dce1ea; color: #141518 }
+.hero { border-color: #ffffff25; text-align: center }
+.hero h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 5.2rem); letter-spacing: -.065em; line-height: 1.04; text-wrap: balance }
+.hero-order {
+  color: #fff; background: #101113b8; padding: .28em .4em; border-radius: 20px;
+  border: 1px solid #ffffff4d; font: inherit; text-shadow: 0 2px 16px #000; cursor: pointer;
+}
+.hero-order:hover { border-color: #fff }
+.bottom-dock {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
+  gap: clamp(16px, 4vw, 55px); padding: 18px 22px; background: #141619;
+  border: 1px solid #ffffff25; border-radius: 16px; margin-block: 18px;
+}
+.bottom-dock strong, .bottom-dock a { color: var(--ink) }
+.bottom-dock small { display: block; margin-top: 4px; color: var(--muted) }
+.bottom-dock a { text-decoration: none }
+.bottom-dock a:hover { text-decoration: underline }
+.account-form, .profile-actions { display: grid; gap: 9px; margin: 18px 0 0 }
+.account-form input, .profile-actions input {
+  width: 100%; border: 1px solid #686d77; border-radius: 7px;
+  padding: 10px 12px; background: #111318; color: inherit; font: inherit;
+}
+.account-form small { color: var(--muted) }
+dialog .primary-action { margin-top: 8px; padding: 10px 14px; background: #f0f2f6; color: #141518 }
+.status { margin: 0; font-size: .88rem }
+.status:empty { display: none }
+.profile-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover }
+@media (max-width: 470px) {
+  .header-layout { flex-wrap: wrap; gap: 8px }
+  .dock { margin-left: auto }
+  .bottom-dock { grid-template-columns: 1fr 1fr; gap: 13px }
+  .bottom-dock > div { grid-column: 1 / -1 }
+}
 </style>
 </head>
 <body>
@@ -113,18 +132,17 @@ header { background: #101113b8; border-color: #ffffff25 }
       <img src="crossed-hammers.webp" width="70" height="70" alt="">
       <span>MARSELLEX PRODUCT</span>
     </a>
-    <nav class="dock" aria-label="Основная навигация">
-      <a class="nav-link" href="#projects">Проекты и услуги</a>
-      <button class="dock-action" type="button" aria-haspopup="dialog" aria-controls="register">Регистрация</button>
+    <nav class="dock" aria-label="Аккаунт">
+      <button id="open-login" class="dock-action subtle" type="button" aria-haspopup="dialog" aria-controls="account" data-mode="login">Вход</button>
+      <button id="open-register" class="dock-action" type="button" aria-haspopup="dialog" aria-controls="account" data-mode="register">Регистрация</button>
+      <button id="open-profile" class="dock-action" type="button" aria-haspopup="dialog" aria-controls="profile" hidden>Профиль</button>
     </nav>
   </div>
 </header>
 <main>
   <section class="hero" aria-labelledby="title">
     <div class="shell">
-      <p class="kicker">Авторские разработки</p>
-      <h1 id="title">MARSELLEX</h1>
-      <p>Игровые разработки, программы и веб-сервисы в одном месте.</p>
+      <h1 id="title"><button class="hero-order" type="button" aria-haspopup="dialog" aria-controls="order">Заказать сайт или программу на компьютер/телефон</button></h1>
     </div>
   </section>
   <section class="projects shell" id="projects" aria-labelledby="projects-title">
@@ -160,7 +178,13 @@ header { background: #101113b8; border-color: #ffffff25 }
     </div>
   </section>
 </main>
-<footer><div class="shell"><span>MARSELLEX</span><a href="https://github.com/marsellex-ws">GitHub ↗</a></div></footer>
+<footer>
+  <div class="shell bottom-dock">
+    <div><strong>marsellex</strong><small>С 2024 по настоящее время</small></div>
+    <a href="https://vk.ru/marsellex">VK ↗</a>
+    <a href="https://vk.ru/absroleplay1script">World Script ↗</a>
+  </div>
+</footer>
 <dialog id="samp" aria-labelledby="samp-title">
   <form method="dialog"><button autofocus>Закрыть</button></form>
   <h2 id="samp-title">Absolute Platinum</h2>
@@ -187,44 +211,38 @@ header { background: #101113b8; border-color: #ffffff25 }
 </dialog>
 <dialog id="order" aria-labelledby="order-title">
   <form method="dialog"><button autofocus>Закрыть</button></form>
-  <h2 id="order-title">Заказать сайт</h2>
-  <p>Сайт для твоего проекта, сообщества или бизнеса.</p>
-  <p>Контакты для заказа появятся здесь.</p>
+  <h2 id="order-title">Заказать сайт или программу</h2>
+  <p>Напиши, что нужно сделать и на каких устройствах это должно работать.</p>
+  <a href="https://vk.ru/marsellex">Обсудить заказ в VK ↗</a>
 </dialog>
-<dialog id="register" aria-labelledby="register-title" aria-describedby="register-note">
+<dialog id="account" aria-labelledby="account-title">
   <form method="dialog"><button autofocus>Закрыть</button></form>
-  <h2 id="register-title">Регистрация</h2>
-  <p id="register-note">Демо-форма. Введённые данные не отправляются и не сохраняются.</p>
-  <form id="register-form" method="dialog">
-    <label for="register-login">Логин</label>
-    <input id="register-login" type="text" autocomplete="username" minlength="3" maxlength="32" required>
-    <label for="register-password">Пароль</label>
-    <input id="register-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="password-hint" required>
+  <h2 id="account-title">Вход</h2>
+  <form id="account-form" class="account-form" method="dialog">
+    <label for="account-login">Логин</label>
+    <input id="account-login" type="text" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9_\x2D]{3,32}" aria-describedby="login-hint" required>
+    <small id="login-hint">3–32 латинские буквы, цифры, дефис или подчёркивание</small>
+    <label for="account-password">Пароль</label>
+    <input id="account-password" type="password" autocomplete="current-password" minlength="8" maxlength="72" aria-describedby="password-hint" required>
     <small id="password-hint">Минимум 8 символов</small>
-    <button class="register-submit" type="submit">Проверить форму</button>
-    <p id="register-status" role="status"></p>
+    <button id="account-submit" class="primary-action" type="submit">Войти</button>
+    <p id="account-status" class="status" role="status"></p>
   </form>
 </dialog>
-<script>
-  const registration = document.getElementById('register');
-  const registrationForm = document.getElementById('register-form');
-  const registrationStatus = document.getElementById('register-status');
-
-  registrationForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    registrationForm.reset();
-    registrationStatus.textContent = 'Форма заполнена. В демо аккаунт не создаётся.';
-  });
-
-  registration.addEventListener('close', () => {
-    registrationForm.reset();
-    registrationStatus.textContent = '';
-  });
-  document.querySelectorAll('button[aria-haspopup="dialog"]').forEach((button) => {
-    const dialog = document.getElementById(button.getAttribute('aria-controls'));
-    button.addEventListener('click', () => dialog.showModal());
-    dialog.addEventListener('close', () => button.focus());
-  });
-</script>
+<dialog id="profile" aria-labelledby="profile-title">
+  <form method="dialog"><button autofocus>Закрыть</button></form>
+  <h2 id="profile-title">Профиль</h2>
+  <img id="profile-avatar" class="profile-avatar" alt="Аватар" width="80" height="80" hidden>
+  <p id="profile-login"></p>
+  <div class="profile-actions">
+    <label for="avatar-file">Выбрать аватар</label>
+    <input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif">
+    <small>Фото автоматически сжимается до 10 КБ.</small>
+    <p id="profile-status" class="status" role="status"></p>
+    <button id="remove-avatar" type="button" hidden>Удалить аватар</button>
+    <button id="logout" type="button">Выйти</button>
+  </div>
+</dialog>
+<script src="account.js" defer></script>
 </body>
 </html>
