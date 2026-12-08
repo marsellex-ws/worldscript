@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MARSELLEX — разработки для Absolute Platinum, программы и веб-сервисы.">
+<meta name="theme-color" content="#101110">
+<title>MARSELLEX — проекты и сервисы</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #101110;
+  --ink: #f2f1e7;
+  --muted: #b7b9ae;
+  --lime: #d7fa6b;
+  font-family: system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink) }
+a { color: inherit }
+button { font: inherit }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 5px }
+.shell { width: min(1200px, calc(100% - 64px)); margin-inline: auto }
+header { border-bottom: 1px solid #30322c }
+nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px }
+.brand { display: inline-flex; gap: 12px; align-items: center; font-weight: 900; letter-spacing: .12em; text-decoration: none }
+.mark { display: grid; place-items: center; width: 35px; aspect-ratio: 1; background: var(--lime); color: #141711; font-weight: 950; letter-spacing: -.08em; transform: skew(-8deg) }
+.nav-link { color: var(--muted); text-decoration: none; font-size: .86rem }
+.nav-link:hover { color: var(--lime) }
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: 415px; display: grid; align-content: center; border-bottom: 1px solid #30322c; padding: 66px 0 }
+.hero::before {
+  content: ""; z-index: -1; position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--bg), #101110ad 48%, transparent),
+    radial-gradient(ellipse at 86% 44%, #76903774, transparent 56%),
+    repeating-linear-gradient(90deg, transparent 0 43px, #abb97624 44px 45px),
+    repeating-linear-gradient(0deg, transparent 0 43px, #abb97624 44px 45px);
+}
+.hero-art { position: absolute; z-index: -1; width: min(47vw, 550px); aspect-ratio: 1; top: 50%; right: 2%; transform: translateY(-50%) rotate(-24deg); border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 13px, #c0e46542 14px 15px, transparent 17px 25px);
+  mask-image: linear-gradient(105deg, transparent, #000 55%, #000); }
+.kicker { color: var(--lime); font-size: .75rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase }
+h1 { margin: 10px 0 14px; font-size: clamp(2.6rem, 11vw, 8.3rem); font-weight: 950; letter-spacing: -.092em; line-height: .96 }
+.hero p { color: var(--muted); margin: 0; max-width: 39ch; line-height: 1.65 }
+.hero .kicker { color: var(--lime) }
+.projects { padding: 52px 0 66px }
+h2 { margin: 0 0 22px; font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -.05em }
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px }
+.card {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: end;
+  align-items: start; text-align: left; min-height: 180px; grid-column: span 2; padding: 22px; cursor: pointer;
+  border: 1px solid #ffffff20; border-radius: 12px; background: var(--surface); color: var(--ink);
+  transition: border-color .2s, transform .2s;
+}
+.card:nth-child(-n+2) { grid-column: span 3; min-height: 224px }
+.card:hover { transform: translateY(-3px); border-color: var(--accent) }
+.card::before { content: ""; position: absolute; z-index: -2; inset: 0; background: radial-gradient(ellipse at 90% 0%, var(--light), transparent 68%) }
+.card::after { content: ""; position: absolute; z-index: -1; inset: 0; opacity: .35; background: repeating-linear-gradient(130deg, transparent 0 19px, #ffffff35 20px, transparent 21px 30px); mask-image: linear-gradient(260deg, #000, transparent 74%) }
+.samp { --surface: #232d1a; --light: #648b3a; --accent: #d7fa6b }
+.shop { --surface: #2a2033; --light: #61428a; --accent: #ddbdff }
+.web { --surface: #192b31; --light: #325f70; --accent: #9ce5f6 }
+.apps { --surface: #2e2520; --light: #74503b; --accent: #ffd1a7 }
+.order { --surface: #302326; --light: #793f4d; --accent: #ffbcc9 }
+.symbol { position: absolute; z-index: -1; right: 20px; top: -13px; font-size: 7rem; font-weight: 800; color: var(--accent); opacity: .24; line-height: 1 }
+.arrow { position: absolute; top: 15px; right: 15px; display: grid; place-items: center; border: 1px solid #ffffff3a; border-radius: 50%; width: 34px; aspect-ratio: 1; background: #1011108c; color: var(--accent) }
+.card strong { font-size: clamp(1.15rem, 2.4vw, 2rem); line-height: 1.07; letter-spacing: -.037em; overflow-wrap: anywhere }
+.card small { margin-top: 7px; color: var(--accent); font-size: .92rem }
+footer { border-top: 1px solid #30322c; color: var(--muted); font-size: .8rem }
+footer .shell { display: flex; justify-content: space-between; gap: 15px; padding-block: 22px }
+dialog { width: min(500px, calc(100% - 32px)); padding: 28px; border: 1px solid #535647; border-radius: 12px; background: #1c1e19; color: var(--ink) }
+dialog::backdrop { background: #000a }
+dialog form { display: flex; justify-content: flex-end; margin-bottom: 14px }
+dialog button { cursor: pointer; color: var(--ink); background: #32362a; border: 1px solid #626755; border-radius: 6px; padding: 7px 12px }
+dialog p { color: var(--muted); line-height: 1.5 }
+dialog a { color: var(--lime) }
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 36px) }
+  .hero { min-height: 320px }
+  .card, .card:nth-child(-n+2) { grid-column: span 3; min-height: 162px }
+  .card:last-child { grid-column: 1 / -1 }
+}
+@media (max-width: 460px) {
+  nav { min-height: 62px }
+  .brand { letter-spacing: .07em }
+  .hero { min-height: 285px }
+  .grid { grid-template-columns: 1fr }
+  .card, .card:nth-child(-n+2), .card:last-child { grid-column: 1; min-height: 138px }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none } }
+</style>
+</head>
+<body>
+<header id="top">
+  <nav class="shell" aria-label="Основная навигация">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">M</span>MARSELLEX</a>
+    <a class="nav-link" href="#projects">Все разделы ↓</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-art" aria-hidden="true"></div>
+    <div class="shell">
+      <p class="kicker">Авторские разработки</p>
+      <h1 id="title">MARSELLEX</h1>
+      <p>Игровые разработки, программы и веб-сервисы в одном месте.</p>
+    </div>
+  </section>
+  <section class="projects shell" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Проекты и услуги</h2>
+    <div class="grid">
+      <button class="card samp" type="button" aria-haspopup="dialog" aria-controls="samp">
+        <span class="symbol" aria-hidden="true">⌁</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+        <strong>Разработки SAMP</strong>
+        <small>Absolute Platinum</small>
+      </button>
+      <button class="card shop" type="button" aria-haspopup="dialog" aria-controls="shop">
+        <span class="symbol" aria-hidden="true">◈</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+        <strong>Магазин</strong>
+        <small>marsellex-shop</small>
+      </button>
+      <button class="card web" type="button" aria-haspopup="dialog" aria-controls="web">
+        <span class="symbol" aria-hidden="true">◎</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+        <strong>Собственные вспомогательные сайты</strong>
+      </button>
+      <button class="card apps" type="button" aria-haspopup="dialog" aria-controls="apps">
+        <span class="symbol" aria-hidden="true">⌘</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+        <strong>Программы для покупки</strong>
+      </button>
+      <button class="card order" type="button" aria-haspopup="dialog" aria-controls="order">
+        <span class="symbol" aria-hidden="true">↗</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+        <strong>Заказать сайт</strong>
+      </button>
+    </div>
+  </section>
+</main>
+<footer><div class="shell"><span>MARSELLEX</span><a href="https://github.com/marsellex-ws">GitHub ↗</a></div></footer>
+<dialog id="samp" aria-labelledby="samp-title">
+  <form method="dialog"><button autofocus>Закрыть</button></form>
+  <h2 id="samp-title">Absolute Platinum</h2>
+  <p>Биндеры, игровые инструменты и веб-сервисы для Absolute Platinum.</p>
+  <a href='https://github.com/marsellex-ws/policedepartment'>Police Department ↗</a>
+</dialog>
+<dialog id="shop" aria-labelledby="shop-title">
+  <form method="dialog"><button autofocus>Закрыть</button></form>
+  <h2 id="shop-title">marsellex-shop</h2>
+  <p>Витрина магазина MARSELLEX.</p>
+  <p>Ссылка на витрину появится здесь.</p>
+</dialog>
+<dialog id="web" aria-labelledby="web-title">
+  <form method="dialog"><button autofocus>Закрыть</button></form>
+  <h2 id="web-title">Собственные вспомогательные сайты</h2>
+  <p>Веб-сервисы и инструменты для проектов MARSELLEX.</p>
+  <a href='https://github.com/marsellex-ws/policedepartment'>Police Department на GitHub ↗</a>
+</dialog>
+<dialog id="apps" aria-labelledby="apps-title">
+  <form method="dialog"><button autofocus>Закрыть</button></form>
+  <h2 id="apps-title">Программы для покупки</h2>
+  <p>Готовые приложения и утилиты.</p>
+  <p>Каталог и цены появятся здесь.</p>
+</dialog>
+<dialog id="order" aria-labelledby="order-title">
+  <form method="dialog"><button autofocus>Закрыть</button></form>
+  <h2 id="order-title">Заказать сайт</h2>
+  <p>Сайт для твоего проекта, сообщества или бизнеса.</p>
+  <p>Контакты для заказа появятся здесь.</p>
+</dialog>
+<script>
+  document.querySelectorAll('button[aria-haspopup="dialog"]').forEach((button) => {
+    const dialog = document.getElementById(button.getAttribute('aria-controls'));
+    button.addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('close', () => button.focus());
+  });
+</script>
+</body>
+</html>
