@@ -28,16 +28,6 @@ nav { min-height: 76px; display: flex; align-items: center; justify-content: spa
 .nav-link { color: var(--muted); text-decoration: none; font-size: .86rem }
 .nav-link:hover { color: var(--lime) }
 .hero { position: relative; isolation: isolate; overflow: hidden; min-height: 415px; display: grid; align-content: center; border-bottom: 1px solid #30322c; padding: 66px 0 }
-.hero::before {
-  content: ""; z-index: -1; position: absolute; inset: 0;
-  background: linear-gradient(90deg, var(--bg), #101110ad 48%, transparent),
-    radial-gradient(ellipse at 86% 44%, #76903774, transparent 56%),
-    repeating-linear-gradient(90deg, transparent 0 43px, #abb97624 44px 45px),
-    repeating-linear-gradient(0deg, transparent 0 43px, #abb97624 44px 45px);
-}
-.hero-art { position: absolute; z-index: -1; width: min(47vw, 550px); aspect-ratio: 1; top: 50%; right: 2%; transform: translateY(-50%) rotate(-24deg); border-radius: 50%;
-  background: repeating-radial-gradient(circle, transparent 0 13px, #c0e46542 14px 15px, transparent 17px 25px);
-  mask-image: linear-gradient(105deg, transparent, #000 55%, #000); }
 .kicker { color: var(--lime); font-size: .75rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase }
 h1 { margin: 10px 0 14px; font-size: clamp(2.6rem, 11vw, 8.3rem); font-weight: 950; letter-spacing: -.092em; line-height: .96 }
 .hero p { color: var(--muted); margin: 0; max-width: 39ch; line-height: 1.65 }
@@ -86,18 +76,51 @@ dialog a { color: var(--lime) }
   .card, .card:nth-child(-n+2), .card:last-child { grid-column: 1; min-height: 138px }
 }
 @media (prefers-reduced-motion: reduce) { .card { transition: none } }
+body {
+  background: linear-gradient(90deg, #090a0bd9, #090a0b48),
+    linear-gradient(180deg, #0d0e1033 16%, #101110 87%),
+    url("white-lights.webp") center top / max(100%, 990px) auto no-repeat, var(--bg);
+}
+header { background: #101113b8; border-color: #ffffff25 }
+.header-layout { display: grid; justify-items: start; gap: 12px; padding-block: 15px }
+.brand { gap: 12px; letter-spacing: .12em; font-size: clamp(.88rem, 3.2vw, 1.18rem) }
+.brand img { width: clamp(44px, 8vw, 70px); height: auto; object-fit: contain; flex: none }
+.dock {
+  width: fit-content; max-width: 100%; min-height: 0; gap: 6px; flex-wrap: wrap;
+  padding: 5px; background: #131519e8; border: 1px solid #ffffff26; border-radius: 100px;
+}
+.dock .nav-link, .dock-action { padding: .6rem .9rem; border-radius: 100px; font-size: .86rem }
+.dock-action, #register .register-submit {
+  background: #f0f2f6; color: #141518; border: 1px solid transparent; font-weight: 750; cursor: pointer;
+}
+.dock-action:hover, #register .register-submit:hover { background: #dce1ea }
+.hero { border-color: #ffffff25 }
+.hero p { text-shadow: 0 1px 9px #08080a }
+#register { border-color: #545a62; background: #191b20 }
+#register-note { font-size: .88rem }
+#register-form { display: grid; justify-content: stretch; gap: 9px; margin: 18px 0 0 }
+#register-form input { width: 100%; border: 1px solid #686d77; border-radius: 7px; padding: 10px 12px; background: #111318; color: inherit; font: inherit }
+#register-form small { color: var(--muted) }
+#register .register-submit { margin-top: 8px; padding: 10px 14px }
+#register-status { margin: 0; font-size: .88rem }
+#register-status:empty { display: none }
 </style>
 </head>
 <body>
 <header id="top">
-  <nav class="shell" aria-label="Основная навигация">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true">M</span>MARSELLEX</a>
-    <a class="nav-link" href="#projects">Все разделы ↓</a>
-  </nav>
+  <div class="shell header-layout">
+    <a class="brand" href="#top">
+      <img src="crossed-hammers.webp" width="70" height="70" alt="">
+      <span>MARSELLEX PRODUCT</span>
+    </a>
+    <nav class="dock" aria-label="Основная навигация">
+      <a class="nav-link" href="#projects">Проекты и услуги</a>
+      <button class="dock-action" type="button" aria-haspopup="dialog" aria-controls="register">Регистрация</button>
+    </nav>
+  </div>
 </header>
 <main>
   <section class="hero" aria-labelledby="title">
-    <div class="hero-art" aria-hidden="true"></div>
     <div class="shell">
       <p class="kicker">Авторские разработки</p>
       <h1 id="title">MARSELLEX</h1>
@@ -168,7 +191,35 @@ dialog a { color: var(--lime) }
   <p>Сайт для твоего проекта, сообщества или бизнеса.</p>
   <p>Контакты для заказа появятся здесь.</p>
 </dialog>
+<dialog id="register" aria-labelledby="register-title" aria-describedby="register-note">
+  <form method="dialog"><button autofocus>Закрыть</button></form>
+  <h2 id="register-title">Регистрация</h2>
+  <p id="register-note">Демо-форма. Введённые данные не отправляются и не сохраняются.</p>
+  <form id="register-form" method="dialog">
+    <label for="register-login">Логин</label>
+    <input id="register-login" type="text" autocomplete="username" minlength="3" maxlength="32" required>
+    <label for="register-password">Пароль</label>
+    <input id="register-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="password-hint" required>
+    <small id="password-hint">Минимум 8 символов</small>
+    <button class="register-submit" type="submit">Проверить форму</button>
+    <p id="register-status" role="status"></p>
+  </form>
+</dialog>
 <script>
+  const registration = document.getElementById('register');
+  const registrationForm = document.getElementById('register-form');
+  const registrationStatus = document.getElementById('register-status');
+
+  registrationForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    registrationForm.reset();
+    registrationStatus.textContent = 'Форма заполнена. В демо аккаунт не создаётся.';
+  });
+
+  registration.addEventListener('close', () => {
+    registrationForm.reset();
+    registrationStatus.textContent = '';
+  });
   document.querySelectorAll('button[aria-haspopup="dialog"]').forEach((button) => {
     const dialog = document.getElementById(button.getAttribute('aria-controls'));
     button.addEventListener('click', () => dialog.showModal());
