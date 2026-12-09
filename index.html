@@ -124,6 +124,59 @@ dialog .primary-action { margin-top: 8px; padding: 10px 14px; background: #f0f2f
   .bottom-dock { grid-template-columns: 1fr 1fr; gap: 13px }
   .bottom-dock > div { grid-column: 1 / -1 }
 }
+.service-ticker {
+  --ticker-gap: clamp(18px, 3vw, 42px);
+  background: #101113d9;
+  border-bottom: 1px solid #ffffff25;
+}
+.service-ticker-window {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.service-ticker-track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: service-ticker-right 28s linear infinite;
+}
+.service-ticker:hover .service-ticker-track { animation-play-state: paused }
+.service-ticker-list {
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: space-around;
+  align-items: center;
+  gap: var(--ticker-gap);
+  list-style: none;
+  margin: 0;
+  padding: 14px calc(var(--ticker-gap) / 2);
+}
+.service-ticker-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--ticker-gap);
+  color: #dedfd9;
+  font-size: .88rem;
+  font-weight: 650;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.service-ticker-list li::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+@keyframes service-ticker-right {
+  from { transform: translateX(-50%) }
+  to { transform: translateX(0) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-ticker-window { mask-image: none }
+  .service-ticker-track { width: auto; min-width: 0; animation: none }
+  .service-ticker-list { flex: 1 1 auto; flex-wrap: wrap; justify-content: center; gap: 8px 18px }
+  .service-ticker-list li::after, .service-ticker-list[aria-hidden="true"] { display: none }
+}
 </style>
 </head>
 <body>
@@ -146,6 +199,28 @@ dialog .primary-action { margin-top: 8px; padding: 10px 14px; background: #f0f2f
       <h1 id="title"><button class="hero-order" type="button" aria-haspopup="dialog" aria-controls="order">Заказать сайт или программу на компьютер/телефон</button></h1>
     </div>
   </section>
+  <div class="service-ticker">
+    <div class="shell service-ticker-window">
+      <div class="service-ticker-track">
+        <ul class="service-ticker-list">
+          <li>Marsellex Product</li>
+          <li>Оформление сайтов</li>
+          <li>Разработка с нуля</li>
+          <li>Программы на C#</li>
+          <li>Интеграция с играми</li>
+          <li>C# | AHK | C++</li>
+        </ul>
+        <ul class="service-ticker-list" aria-hidden="true">
+          <li>Marsellex Product</li>
+          <li>Оформление сайтов</li>
+          <li>Разработка с нуля</li>
+          <li>Программы на C#</li>
+          <li>Интеграция с играми</li>
+          <li>C# | AHK | C++</li>
+        </ul>
+      </div>
+    </div>
+  </div>
   <section class="projects shell" id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title">Проекты и услуги</h2>
     <div class="grid">
